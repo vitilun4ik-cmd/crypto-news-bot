@@ -2,17 +2,17 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 43228,
-  "eth": 1337.3,
-  "ts": 1796516912.1752617
+  "btc": 43949,
+  "eth": 1400.43,
+  "ts": 1796544097.2025812
  },
  "whale_seen": [],
  "volume_baseline": {
-  "btc": 86210283844,
-  "eth": 35549695572,
-  "ts": 1796516912.1753314
+  "btc": 71435785567,
+  "eth": 33289535238,
+  "ts": 1796544098.158945
  },
- "last_eth_block": 26567566,
+ "last_eth_block": 26569828,
  "risk_off_active": true,
  "seen": [
   {
@@ -1086,6 +1086,30 @@
   {
    "hash": "b59dfdfa71f0e92bf4c248ac8a7c5a998f41f9faf7f826a2474aacaa026ec2c2",
    "ts": 1796516922.7226572
+  },
+  {
+   "hash": "e02e854c265cb5c095bce8db4e754d2d33132bf09b254ce4d9721b9cbf6367e8",
+   "ts": 1796544129.8633862
+  },
+  {
+   "hash": "5128509b6d447d47e3d5b96f6adfa3772dbacef7456ee5dbafb5bfc7ae484138",
+   "ts": 1796544129.8633862
+  },
+  {
+   "hash": "63008cccc52eb7563205be221ddb5e8feccea0748c1b9d4314f2e997e29617fa",
+   "ts": 1796544129.8633862
+  },
+  {
+   "hash": "4d3a46e36e7b2532d1c756500832c89bd5b03d47884f92bb0b195ff3a137a632",
+   "ts": 1796544129.8633862
+  },
+  {
+   "hash": "6007bc94c47a23297e07ef6612cd3b2adb1d5c8b212f26bc666dc41d4c6f6f2e",
+   "ts": 1796544129.8633862
+  },
+  {
+   "hash": "2927d3aa3d7a82af004187c644510a12b906e7a5662823a6b88548ce9e22be6f",
+   "ts": 1796544129.8633862
   }
  ],
  "posted": [
@@ -2592,17 +2616,34 @@
    "score": 2,
    "breaking": false,
    "ts": 1796516930.2276533
+  },
+  {
+   "en": [],
+   "ru": [
+    "битко",
+    "владе",
+    "древн",
+    "прода",
+    "просн",
+    "спеша"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Древние биткоины проснулись, но их владельцы не спешат продавать",
+   "score": 2,
+   "breaking": false,
+   "ts": 1796544131.675043
   }
  ],
  "last_evening_date": "2026-12-05",
  "milestone_last": {
-  "btc": 43228,
-  "eth": 1337.3,
-  "ton": 0.769022
+  "btc": 43949,
+  "eth": 1400.43,
+  "ton": 0.77596
  },
  "milestone_alerted": {
-  "eth:1500": 1796435486.5054636
+  "eth:1400": 1796544097.6832762
  },
  "last_weekly_week": "2026-W49",
- "last_morning_date": "2026-12-05"
+ "last_morning_date": "2026-12-06"
 }
