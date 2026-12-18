@@ -2,17 +2,30 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 45226,
-  "eth": 1453.35,
-  "ts": 1797550127.8769474
+  "btc": 44424,
+  "eth": 1421.28,
+  "ts": 1797561488.898177
  },
- "whale_seen": [],
+ "whale_seen": [
+  {
+   "hash": "0xfad64483005590a224203edb419c8f4f969655e6372c1bc74d0ed736aed4345a",
+   "ts": 1797561490.4377854
+  },
+  {
+   "hash": "0xa97264bb86bc0aac0d44b4a4e61a74868eff5e3974411cf2e04a65369de3c62b",
+   "ts": 1797561493.3790174
+  },
+  {
+   "hash": "0x4a79ca3a87bc95cb8aae254c33842c2499eb470d9ed2e2b47c3dd9bfc6a65058:0x1e4",
+   "ts": 1797561500.2606933
+  }
+ ],
  "volume_baseline": {
-  "btc": 29349649728,
-  "eth": 12906740051,
-  "ts": 1797550127.8770368
+  "btc": 28833443973,
+  "eth": 13073331734,
+  "ts": 1797561488.8982422
  },
- "last_eth_block": 26653351,
+ "last_eth_block": 26654296,
  "risk_off_active": false,
  "seen": [
   {
@@ -1146,6 +1159,26 @@
   {
    "hash": "7959cde327f9b897f6681fd78377daeff2bb908b137e0ab1f3f664b1514f556c",
    "ts": 1797550138.754743
+  },
+  {
+   "hash": "7a3fe87ae65b70483d517da1b40470f4d89a0a4e7955b5614142a46add0a458f",
+   "ts": 1797561505.6428792
+  },
+  {
+   "hash": "36e7f716bc2001ddabad651ee6f72718eaddd11dfc7ac6fb1d5a95f78f4bb286",
+   "ts": 1797561505.6428792
+  },
+  {
+   "hash": "290ab97346984a9fa4e7379cb559dc1b140c76103cfaa09b71985d1ccff0c661",
+   "ts": 1797561505.6428792
+  },
+  {
+   "hash": "c34565fae54b73a8408f715ffa031b5bf1a7b1e9f1b49a56ab762a0bdfc8f97a",
+   "ts": 1797561505.6428792
+  },
+  {
+   "hash": "648abf30c7f5940050e5274211a96e776f6f1c8322bdada7a50bea28d3623d8a",
+   "ts": 1797561505.6428792
   }
  ],
  "posted": [
@@ -3001,13 +3034,127 @@
    "score": 2,
    "breaking": false,
    "ts": 1797550155.3115919
+  },
+  {
+   "en": [
+    "agentic",
+    "armstrong",
+    "brian",
+    "ceo",
+    "coinbase",
+    "company",
+    "crypto",
+    "declares",
+    "finance",
+    "focus",
+    "just",
+    "longer",
+    "strategy"
+   ],
+   "ru": [
+    "coinbase",
+    "агент",
+    "армст",
+    "больш",
+    "брайа",
+    "генер",
+    "дирек",
+    "компа",
+    "крипт",
+    "напра",
+    "новым",
+    "объяв",
+    "прост",
+    "страт",
+    "финан"
+   ],
+   "nums": [],
+   "names": [
+    "coinbase"
+   ],
+   "title": "«Больше не просто криптовалютная компания»: генеральный директор Coinbase Брайан Армстронг объявляет агентское финансирование новым направлением стратегии",
+   "score": 2,
+   "breaking": false,
+   "ts": 1797561507.6250143
+  },
+  {
+   "en": [
+    "australia",
+    "coinbase",
+    "futures",
+    "joins",
+    "offering",
+    "okx",
+    "perpetual",
+    "retail"
+   ],
+   "ru": [
+    "coinbase",
+    "okx",
+    "австр",
+    "бесср",
+    "предл",
+    "присо",
+    "розни",
+    "фьюче"
+   ],
+   "nums": [],
+   "names": [
+    "coinbase",
+    "okx"
+   ],
+   "title": "Coinbase присоединяется к OKX, предлагая розничные бессрочные фьючерсы в Австралии",
+   "score": 2,
+   "breaking": false,
+   "ts": 1797561509.6662881
+  },
+  {
+   "en": [
+    "964m",
+    "agrees",
+    "anti",
+    "app",
+    "block",
+    "cash",
+    "failures",
+    "laundering",
+    "money",
+    "penalty"
+   ],
+   "ru": [
+    "964",
+    "app",
+    "cash",
+    "блок",
+    "борьб",
+    "денег",
+    "долла",
+    "милли",
+    "неуда",
+    "отмыв",
+    "прило",
+    "разме",
+    "согла",
+    "штраф"
+   ],
+   "nums": [
+    "964"
+   ],
+   "names": [
+    "app",
+    "cash"
+   ],
+   "title": "Блок согласился на штраф в размере 964 миллионов долларов за неудачи в борьбе с отмыванием денег в приложении Cash App",
+   "score": 2,
+   "breaking": false,
+   "ts": 1797561511.7001283
   }
  ],
  "last_evening_date": "2026-12-17",
  "milestone_last": {
-  "btc": 45226,
-  "eth": 1453.35,
-  "ton": 0.76291
+  "btc": 44424,
+  "eth": 1421.28,
+  "ton": 0.751188
  },
  "milestone_alerted": {
   "eth:1400": 1797497714.2401924
