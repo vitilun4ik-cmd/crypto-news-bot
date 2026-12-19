@@ -2,17 +2,17 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46788,
-  "eth": 1539.74,
-  "ts": 1797705721.591297
+  "btc": 47186,
+  "eth": 1559.52,
+  "ts": 1797716602.2482667
  },
  "whale_seen": [],
  "volume_baseline": {
-  "btc": 22353535422,
-  "eth": 9819782989,
-  "ts": 1797705721.5913649
+  "btc": 21587313610,
+  "eth": 9492662997,
+  "ts": 1797716602.2483375
  },
- "last_eth_block": 26666274,
+ "last_eth_block": 26667177,
  "risk_off_active": false,
  "seen": [
   {
@@ -1150,6 +1150,14 @@
   {
    "hash": "4535df15c9416ae7db2e790c833e1b50686d8008d6bd1de221eaf9f8783837ec",
    "ts": 1797705735.9032571
+  },
+  {
+   "hash": "d7bb0c0d8280b9a11d5680ec7ba816189dd6c8160002305cca73d2fbd1418e48",
+   "ts": 1797716615.6950216
+  },
+  {
+   "hash": "da23282379294de1ebb1a286e4971bc4bcb67665c5e51f00213eebfe4226b8ef",
+   "ts": 1797716615.6950216
   }
  ],
  "posted": [
@@ -3702,13 +3710,47 @@
    "score": 2,
    "breaking": false,
    "ts": 1797705745.3506925
+  },
+  {
+   "en": [
+    "allow",
+    "allowance",
+    "bitcoin",
+    "etfs",
+    "growth",
+    "japan",
+    "leave",
+    "nisa",
+    "still",
+    "them"
+   ],
+   "ru": [
+    "etf",
+    "nisa",
+    "битко",
+    "исклю",
+    "могла",
+    "прогр",
+    "разре",
+    "роста",
+    "этом",
+    "япони"
+   ],
+   "nums": [],
+   "names": [
+    "nisa"
+   ],
+   "title": "Япония могла бы разрешить биткоин-ETF и при этом исключить их из программы роста NISA.",
+   "score": 2,
+   "breaking": false,
+   "ts": 1797716617.779422
   }
  ],
  "last_evening_date": "2026-12-19",
  "milestone_last": {
-  "btc": 46788,
-  "eth": 1539.74,
-  "ton": 0.757286
+  "btc": 47186,
+  "eth": 1559.52,
+  "ton": 0.766523
  },
  "milestone_alerted": {
   "eth:1500": 1797636550.4983563
