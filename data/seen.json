@@ -2,35 +2,19 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46855,
-  "eth": 1556.44,
-  "ts": 1797725095.1156766
+  "btc": 46374,
+  "eth": 1545.73,
+  "ts": 1797741915.1619406
  },
  "whale_seen": [],
  "volume_baseline": {
-  "btc": 19594172310,
-  "eth": 8491678776,
-  "ts": 1797725095.11575
+  "btc": 16264928321,
+  "eth": 6694491367,
+  "ts": 1797741915.1620111
  },
- "last_eth_block": 26667884,
+ "last_eth_block": 26669280,
  "risk_off_active": false,
  "seen": [
-  {
-   "hash": "ec56da0b107587c15bb04e50bbc182ecf9a9d366a151419960b03c59145d63c4",
-   "ts": 1797475398.7447844
-  },
-  {
-   "hash": "295b097738c9e6f8850932a295cc5683bb4808c6544c5a8b2306931b257c8a6f",
-   "ts": 1797475398.7447844
-  },
-  {
-   "hash": "53e46cedafb01294750d076c201f965b1d763bbb9dd4a6e29424e691323a2e46",
-   "ts": 1797475398.7447844
-  },
-  {
-   "hash": "ebfaece41e5f5c6ef98b6577de6fc07eb9e27d50c4e7dde67214c67ca73a8271",
-   "ts": 1797475398.7447844
-  },
   {
    "hash": "173ca22b2a54a9e9c98d2aa5b7766e188eabd2c3e0c8cf88673560d35f58c346",
    "ts": 1797497731.5389876
@@ -1021,107 +1005,6 @@
   }
  ],
  "posted": [
-  {
-   "en": [
-    "activities",
-    "certain",
-    "defi",
-    "don",
-    "lending",
-    "registration",
-    "require",
-    "sec",
-    "staff"
-   ],
-   "ru": [
-    "defi",
-    "sec",
-    "виды",
-    "говор",
-    "креди",
-    "некот",
-    "регис",
-    "сотру",
-    "требу"
-   ],
-   "nums": [],
-   "names": [],
-   "title": "Сотрудники SEC говорят, что некоторые виды кредитования DeFi не требуют регистрации",
-   "score": 3,
-   "breaking": false,
-   "ts": 1797475400.893252
-  },
-  {
-   "en": [
-    "bank",
-    "charters",
-    "crypto",
-    "firms",
-    "joins",
-    "national",
-    "robinhood",
-    "seeking"
-   ],
-   "ru": [
-    "robinhood",
-    "банко",
-    "желаю",
-    "крипт",
-    "нацио",
-    "получ",
-    "присо",
-    "сша",
-    "устав"
-   ],
-   "nums": [],
-   "names": [
-    "robinhood"
-   ],
-   "title": "Robinhood присоединяется к криптофирмам, желающим получить уставы национальных банков США",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797475402.7861156
-  },
-  {
-   "en": [
-    "809",
-    "all",
-    "bitcoin",
-    "blackrock",
-    "etfs",
-    "fidelity",
-    "million",
-    "nearly",
-    "rebound",
-    "wipe"
-   ],
-   "ru": [
-    "809",
-    "blackrock",
-    "etf",
-    "fidelity",
-    "битко",
-    "весь",
-    "долла",
-    "милли",
-    "нет",
-    "отско",
-    "почти",
-    "сводя"
-   ],
-   "nums": [
-    "719",
-    "809"
-   ],
-   "names": [
-    "blackrock",
-    "fidelity"
-   ],
-   "title": "BlackRock и Fidelity сводят на нет почти весь отскок биткоин-ETF на 809 миллионов долларов",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797475404.693748
-  },
   {
    "en": [],
    "ru": [
@@ -3413,9 +3296,9 @@
  ],
  "last_evening_date": "2026-12-19",
  "milestone_last": {
-  "btc": 46855,
-  "eth": 1556.44,
-  "ton": 0.765066
+  "btc": 46374,
+  "eth": 1545.73,
+  "ton": 0.754989
  },
  "milestone_alerted": {},
  "last_weekly_week": "2026-W51",
