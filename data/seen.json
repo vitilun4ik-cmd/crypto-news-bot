@@ -2,63 +2,19 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46144,
-  "eth": 1527.57,
-  "ts": 1797806702.446108
+  "btc": 45890,
+  "eth": 1515.98,
+  "ts": 1797816891.92876
  },
  "whale_seen": [],
  "volume_baseline": {
-  "btc": 16604090570,
-  "eth": 6303637474,
-  "ts": 1797806702.4461653
+  "btc": 18105198335,
+  "eth": 6731186430,
+  "ts": 1797816891.928828
  },
- "last_eth_block": 26674662,
+ "last_eth_block": 26675505,
  "risk_off_active": false,
  "seen": [
-  {
-   "hash": "8dd86955354299cdc8c0aa82d394eb336e2deb85c5fa69edfd1a1cbd21a5b2c3",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "c3014d5fffa00bfb47eed238027ed1121b19545019eb730b6f8a9f027e7ab9ad",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "02fdecb679a9f79a8a1cb2f7c48b0f788d8dd6e77a8c7bbcbf79c535bcd27f0a",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "cb4ffb210fd9005efd6176746f964496cbc22fde811b045d2576c63904c41e7b",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "0ae5ec88230e59c45257a35c73190278affc7e514fafd2f79e382c502e000957",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "35a188238f1ead5d426fad3b930050750d0c40566b86770f4f744d2c2b807db2",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "96b4e8e68a2d3abaa0581d6d7e6159b7516152b117aeacfe3c0b270a2e400cbe",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "1ad65d4f3b6e254b9746bc3809340bd6d0d349c27fb4ba23d9adac9624ebbb68",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "01e2c9314d4df0d2473965f85f3f5a76ba4ea1f7ae158671b0236f0f24616a4f",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "7e2ee16ca2b3291ce42429a8cede26c8497dc06df208ddc601c831cc9509444e",
-   "ts": 1797550138.754743
-  },
-  {
-   "hash": "7959cde327f9b897f6681fd78377daeff2bb908b137e0ab1f3f664b1514f556c",
-   "ts": 1797550138.754743
-  },
   {
    "hash": "7a3fe87ae65b70483d517da1b40470f4d89a0a4e7955b5614142a46add0a458f",
    "ts": 1797561505.6428792
@@ -773,263 +729,6 @@
   }
  ],
  "posted": [
-  {
-   "en": [],
-   "ru": [
-    "tether",
-    "битко",
-    "назва",
-    "разме",
-    "резер"
-   ],
-   "nums": [],
-   "names": [
-    "tether"
-   ],
-   "title": "Назван размер биткоин-резервов Tether",
-   "score": 3,
-   "breaking": false,
-   "ts": 1797550142.335905
-  },
-  {
-   "en": [
-    "bearish",
-    "bitcoin",
-    "extremely",
-    "fears",
-    "jpmorgan",
-    "positioning",
-    "quantum",
-    "turns"
-   ],
-   "ru": [
-    "jpmorgan",
-    "битко",
-    "говор",
-    "квант",
-    "медве",
-    "опасе",
-    "позиц",
-    "стано",
-    "фоне",
-    "чрезв"
-   ],
-   "nums": [],
-   "names": [
-    "jpmorgan"
-   ],
-   "title": "JPMorgan говорит, что позиционирование биткоинов становится «чрезвычайно медвежьим» на фоне квантовых опасений",
-   "score": 3,
-   "breaking": false,
-   "ts": 1797550144.1797152
-  },
-  {
-   "en": [
-    "ahead",
-    "base",
-    "defi",
-    "ethereum",
-    "lending",
-    "lowest",
-    "ranks",
-    "risk",
-    "solana"
-   ],
-   "ru": [
-    "base",
-    "defi",
-    "ethereum",
-    "solana",
-    "креди",
-    "низки",
-    "опере",
-    "оцени",
-    "риск",
-    "самый"
-   ],
-   "nums": [],
-   "names": [
-    "base",
-    "solana"
-   ],
-   "title": "S&P оценивает Ethereum как самый низкий риск для кредитования DeFi, опережая Solana и Base",
-   "score": 3,
-   "breaking": false,
-   "ts": 1797550146.0293758
-  },
-  {
-   "en": [
-    "base",
-    "coinbase",
-    "forms",
-    "group",
-    "ledger",
-    "quantum",
-    "security",
-    "uniswap"
-   ],
-   "ru": [
-    "base",
-    "coinbase",
-    "ledger",
-    "uniswap",
-    "безоп",
-    "групп",
-    "квант",
-    "форми"
-   ],
-   "nums": [],
-   "names": [
-    "base",
-    "coinbase",
-    "ledger",
-    "uniswap"
-   ],
-   "title": "Base формирует группу квантовой безопасности с Coinbase, Ledger и Uniswap",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797550147.8877947
-  },
-  {
-   "en": [
-    "approval",
-    "japan",
-    "megabanks",
-    "near",
-    "report",
-    "stablecoin",
-    "trading"
-   ],
-   "ru": [
-    "близк",
-    "мегаб",
-    "одобр",
-    "отчет",
-    "стейб",
-    "торго",
-    "япони"
-   ],
-   "nums": [],
-   "names": [],
-   "title": "Мегабанки Японии близки к одобрению торговли стейблкоинами: отчет",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797550149.7358406
-  },
-  {
-   "en": [
-    "again",
-    "bitcoin",
-    "customer",
-    "data",
-    "exposed",
-    "ledger",
-    "maker",
-    "reviews",
-    "through",
-    "time",
-    "vendor",
-    "wallet"
-   ],
-   "ru": [
-    "ledger",
-    "битко",
-    "данны",
-    "клиен",
-    "кошел",
-    "обзор",
-    "произ",
-    "раз",
-    "раскр",
-    "снова",
-    "этот"
-   ],
-   "nums": [],
-   "names": [
-    "ledger"
-   ],
-   "title": "Данные клиентов Ledger снова раскрыты, на этот раз через обзоры производителей биткоин-кошельков",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797550151.5804505
-  },
-  {
-   "en": [
-    "bitcoin",
-    "brazil",
-    "crypto",
-    "hack",
-    "mercado",
-    "reopens",
-    "six",
-    "weeks",
-    "withdrawals"
-   ],
-   "ru": [
-    "bitcoin",
-    "mercado",
-    "брази",
-    "взлом",
-    "возоб",
-    "вывод",
-    "крипт",
-    "недел",
-    "шесть"
-   ],
-   "nums": [
-    "188",
-    "220"
-   ],
-   "names": [
-    "mercado"
-   ],
-   "title": "Бразильский Mercado Bitcoin возобновляет вывод криптовалют через шесть недель после взлома",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797550153.430264
-  },
-  {
-   "en": [
-    "000",
-    "980",
-    "another",
-    "favor",
-    "gives",
-    "one",
-    "proposal",
-    "reason",
-    "sec",
-    "stablecoin",
-    "street",
-    "wall"
-   ],
-   "ru": [
-    "000",
-    "980",
-    "sec",
-    "дает",
-    "долла",
-    "други",
-    "одном",
-    "отдат",
-    "перед",
-    "повод",
-    "предл",
-    "предп",
-    "стейб",
-    "стрит",
-    "уолл"
-   ],
-   "nums": [
-    "000",
-    "980"
-   ],
-   "names": [],
-   "title": "Предложение SEC дает Уолл-стрит повод на 980 000 долларов отдать предпочтение одному стейблкоину перед другим",
-   "score": 2,
-   "breaking": false,
-   "ts": 1797550155.3115919
-  },
   {
    "en": [
     "agentic",
@@ -2989,9 +2688,9 @@
  ],
  "last_evening_date": "2026-12-20",
  "milestone_last": {
-  "btc": 46144,
-  "eth": 1527.57,
-  "ton": 0.752591
+  "btc": 45890,
+  "eth": 1515.98,
+  "ton": 0.758011
  },
  "milestone_alerted": {},
  "last_weekly_week": "2026-W51",
