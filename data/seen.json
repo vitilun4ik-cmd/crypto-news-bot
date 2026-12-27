@@ -2,39 +2,19 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 49238,
-  "eth": 1579.2,
-  "ts": 1798336146.4858701
+  "btc": 49561,
+  "eth": 1589.98,
+  "ts": 1798357797.5914974
  },
  "whale_seen": [],
  "volume_baseline": {
-  "btc": 15606268978,
-  "eth": 4939499033,
-  "ts": 1798336146.4859357
+  "btc": 12753489139,
+  "eth": 3990678913,
+  "ts": 1798357797.5915623
  },
- "last_eth_block": 26718495,
+ "last_eth_block": 26720284,
  "risk_off_active": false,
  "seen": [
-  {
-   "hash": "536e4b48adf8c252bd23ce7870ea4d5a37c4a2d3bfcfa131a3b21c5abb266b89",
-   "ts": 1798079125.3664668
-  },
-  {
-   "hash": "3a2391de8f3a003d0bf339d06f9d11176b0a13e99dbe0d2c8fe7a283f4c354bc",
-   "ts": 1798079125.3664668
-  },
-  {
-   "hash": "25622bf4a10037e6742817f9fae8d6e593c893e9864fed0f0ba03f12dd82479e",
-   "ts": 1798079125.3664668
-  },
-  {
-   "hash": "b55a2dcde2209a892e4187aaa31e3a352e0983748887d380a5d712efc25bdc18",
-   "ts": 1798079125.3664668
-  },
-  {
-   "hash": "0ff892d8a113efd86719e4b2f0ff0fc0f078fc909c1f8541fb905b4fc493c1aa",
-   "ts": 1798079125.3664668
-  },
   {
    "hash": "2fa4cbade824cb058c732e04e57db7b46755fa33ef39d8894d88a0fbe95e45a0",
    "ts": 1798103563.748776
@@ -914,53 +894,21 @@
   {
    "hash": "791bd3660162e49458fa51053dbf212b86cf591b4b36b06194ad214a9ab4e4df",
    "ts": 1798336160.302347
+  },
+  {
+   "hash": "0a9e7b98ee1eda26b531c8ab6bebb679082d3a9cf16a85c04fa2b490f320d27b",
+   "ts": 1798357804.8094969
+  },
+  {
+   "hash": "cccd31c54337287c1b14b6829d97990a43d83e446d7b073dce83fa20be265989",
+   "ts": 1798357804.8094969
+  },
+  {
+   "hash": "7d4baf8cb96bfd99a20ebdcc71928e2e80e78a375380c0fa0f8e1f94e38ede06",
+   "ts": 1798357804.8094969
   }
  ],
  "posted": [
-  {
-   "en": [],
-   "ru": [
-    "айфон",
-    "владе",
-    "защит",
-    "крипт",
-    "посов",
-    "срочн"
-   ],
-   "nums": [],
-   "names": [],
-   "title": "Владельцам айфонов посоветовали срочно защитить криптоаккаунты",
-   "score": 2,
-   "breaking": false,
-   "ts": 1798079126.369597
-  },
-  {
-   "en": [
-    "2026",
-    "block",
-    "crypto",
-    "interviews",
-    "mom",
-    "standout"
-   ],
-   "ru": [
-    "10",
-    "2026",
-    "block",
-    "выдаю",
-    "интер",
-    "крипт",
-    "чехии"
-   ],
-   "nums": [],
-   "names": [
-    "block"
-   ],
-   "title": "От Чехии до криптомамы: 10 выдающихся интервью The Block в 2026 году",
-   "score": 2,
-   "breaking": false,
-   "ts": 1798079128.3300824
-  },
   {
    "en": [
     "crypto",
@@ -2647,15 +2595,54 @@
    "score": 2,
    "breaking": false,
    "ts": 1798310782.507649
+  },
+  {
+   "en": [],
+   "ru": [
+    "etf",
+    "ethereum",
+    "битко",
+    "завер",
+    "недел",
+    "плюсе"
+   ],
+   "nums": [
+    "902"
+   ],
+   "names": [],
+   "title": "Биткоин- и Ethereum-ETF завершили неделю «в плюсе»",
+   "score": 3,
+   "breaking": false,
+   "ts": 1798357805.1492057
+  },
+  {
+   "en": [],
+   "ru": [
+    "13",
+    "paribu",
+    "биржи",
+    "взлом",
+    "заяви",
+    "испол",
+    "млн"
+   ],
+   "nums": [],
+   "names": [
+    "paribu"
+   ],
+   "title": "В Paribu заявили об использовании ИИ при взломе биржи на $13 млн",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798357806.9718292
   }
  ],
  "last_evening_date": "2026-12-26",
  "milestone_last": {
-  "btc": 49238,
-  "eth": 1579.2,
-  "ton": 0.721773
+  "btc": 49561,
+  "eth": 1589.98,
+  "ton": 0.723369
  },
  "milestone_alerted": {},
  "last_weekly_week": "2026-W52",
- "last_morning_date": "2026-12-26"
+ "last_morning_date": "2026-12-27"
 }
