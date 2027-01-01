@@ -14,6 +14,10 @@
   {
    "hash": "0x8b0faa37d588da00aff61a9a5a8852033d6bf2c4566058b64e8f2c0fda9f0775",
    "ts": 1798843520.6013052
+  },
+  {
+   "hash": "0x9cc8c50c4784785d977b4db941f029c7af40812918607e3b0fd9d0b7b7f95402",
+   "ts": 1798845325.315418
   }
  ],
  "volume_baseline": {
@@ -21,7 +25,7 @@
   "eth": 6050601103,
   "ts": 1798842627.933291
  },
- "last_eth_block": 26760543,
+ "last_eth_block": 26760617,
  "risk_off_active": false,
  "seen": [
   {
@@ -838,6 +842,11 @@
    "hash": "bb008c1c161c1f38a3e0e56bbf91311e3ecc1a12df5f0231851059be93043766",
    "article": "a633792f2ebf96315a8546fbb7a7d81a67da3a959ae19b0e31a888608c0e553a",
    "ts": 1798834516.295868
+  },
+  {
+   "hash": "79790621f40fe786a60e956b8186bd64b240a0b70bd9f094b1c21d1aa1478b33",
+   "article": "ce1ab3b38f8cfc7da0970182c615899d669bab195d1269eb3c9aedabfba1ce01",
+   "ts": 1798845316.7047043
   }
  ],
  "posted": [
@@ -2868,18 +2877,53 @@
    "score": 2,
    "breaking": false,
    "ts": 1798834518.772476
+  },
+  {
+   "en": [
+    "bill",
+    "crypto",
+    "korea",
+    "landmark",
+    "limbo",
+    "major",
+    "points",
+    "south",
+    "sticking",
+    "stuck",
+    "two"
+   ],
+   "ru": [
+    "двух",
+    "закон",
+    "застр",
+    "знаме",
+    "камне",
+    "кореи",
+    "крипт",
+    "основ",
+    "подве",
+    "претк",
+    "состо",
+    "южной"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Знаменитый закон Южной Кореи о криптовалютах застрял в подвешенном состоянии из-за двух основных камней преткновения",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798845318.69575
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 47509,
-  "eth": 1561.03,
-  "ton": 0.690231
+  "btc": 47351,
+  "eth": 1553.25,
+  "ton": 0.687566
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798844416
+ "last_check": 1798845314
 }
