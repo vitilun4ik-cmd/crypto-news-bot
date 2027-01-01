@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 49106,
-  "eth": 1613.75,
-  "ts": 1798832719.1631973
+  "btc": 49045,
+  "eth": 1610.69,
+  "ts": 1798834523.6596308
  },
  "whale_seen": [
   {
@@ -21,11 +21,11 @@
   }
  ],
  "volume_baseline": {
-  "btc": 16281279407,
-  "eth": 5476090766,
-  "ts": 1798830917.0857925
+  "btc": 15860151743,
+  "eth": 5381056523,
+  "ts": 1798834523.6645625
  },
- "last_eth_block": 26759648,
+ "last_eth_block": 26759722,
  "risk_off_active": false,
  "seen": [
   {
@@ -837,6 +837,11 @@
    "hash": "47ec6ac5a803e4e4f6d90e6d08da91a2fece97f56fa7f813f4d409b050e2f040",
    "article": "f4266a3d3d61114baa73f8726802d7d613ca4a9047fe67c539bddee44b92d208",
    "ts": 1798832716.81405
+  },
+  {
+   "hash": "bb008c1c161c1f38a3e0e56bbf91311e3ecc1a12df5f0231851059be93043766",
+   "article": "a633792f2ebf96315a8546fbb7a7d81a67da3a959ae19b0e31a888608c0e553a",
+   "ts": 1798834516.295868
   }
  ],
  "posted": [
@@ -2837,18 +2842,48 @@
    "score": 5,
    "breaking": true,
    "ts": 1798827315.540105
+  },
+  {
+   "en": [
+    "2026",
+    "bear",
+    "changed",
+    "crypto",
+    "funds",
+    "liquid",
+    "market",
+    "traded"
+   ],
+   "ru": [
+    "2026",
+    "венчу",
+    "измен",
+    "капит",
+    "крипт",
+    "ликви",
+    "медве",
+    "рынке",
+    "торгу",
+    "фонды"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Как криптовалютный венчурный капитал изменился в 2026 году и как торгуются ликвидные фонды на медвежьем рынке",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798834518.772476
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 49049,
-  "eth": 1609.65,
-  "ton": 0.706067
+  "btc": 49045,
+  "eth": 1610.69,
+  "ton": 0.705189
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798833620
+ "last_check": 1798834513
 }
