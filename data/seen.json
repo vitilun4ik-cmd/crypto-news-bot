@@ -25,7 +25,7 @@
   "eth": 5658976662,
   "ts": 1798826830.7262676
  },
- "last_eth_block": 26759201,
+ "last_eth_block": 26759278,
  "risk_off_active": false,
  "seen": [
   {
@@ -1011,6 +1011,11 @@
    "hash": "9b66dd0dcdf10aae02b0e8f867f37d9d87bc5d3115f05cb70a9f4de7b18b6d04",
    "article": "b690d7405a3bde5d9d0eca0583cfc71dba36b8d57c93772d128ed08beaf9daa8",
    "ts": 1798827313.8424888
+  },
+  {
+   "hash": "6b80a39298989474013a6ddb3e3054bc4e09e7503277d479c81a211b85b0e8d2",
+   "article": "f0b9fb06fef086f2608e3681f21a5c3611e45e5e36c76d5b9f792f14e9a211ae",
+   "ts": 1798829137.105194
   }
  ],
  "posted": [
@@ -3202,14 +3207,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 49066,
-  "eth": 1615.27,
-  "ton": 0.703243
+  "btc": 49040,
+  "eth": 1615.17,
+  "ton": 0.704999
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798828211
+ "last_check": 1798829128
 }
