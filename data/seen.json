@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 49066,
-  "eth": 1615.27,
-  "ts": 1798828221.0050526
+  "btc": 48998,
+  "eth": 1614.23,
+  "ts": 1798830025.4081283
  },
  "whale_seen": [
   {
@@ -25,7 +25,7 @@
   "eth": 5658976662,
   "ts": 1798826830.7262676
  },
- "last_eth_block": 26759278,
+ "last_eth_block": 26759350,
  "risk_off_active": false,
  "seen": [
   {
@@ -3207,9 +3207,9 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 49040,
-  "eth": 1615.17,
-  "ton": 0.704999
+  "btc": 48998,
+  "eth": 1614.23,
+  "ton": 0.704734
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
