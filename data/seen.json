@@ -25,7 +25,7 @@
   "eth": 5381056523,
   "ts": 1798834523.6645625
  },
- "last_eth_block": 26759722,
+ "last_eth_block": 26759802,
  "risk_off_active": false,
  "seen": [
   {
@@ -2876,14 +2876,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 49045,
-  "eth": 1610.69,
-  "ton": 0.705189
+  "btc": 48924,
+  "eth": 1606.57,
+  "ton": 0.703809
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798834513
+ "last_check": 1798835433
 }
