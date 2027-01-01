@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 49049,
-  "eth": 1614.04,
-  "ts": 1798819225.736533
+  "btc": 49161,
+  "eth": 1619.03,
+  "ts": 1798821438.5826342
  },
  "whale_seen": [
   {
@@ -21,7 +21,7 @@
   "eth": 6748371285,
   "ts": 1798819225.739673
  },
- "last_eth_block": 26758535,
+ "last_eth_block": 26758640,
  "risk_off_active": false,
  "seen": [
   {
@@ -982,6 +982,16 @@
    "hash": "cdd24afbde085b4abbef6d7d178815cbdba46ebf14dabc0865aede6b454e6eb0",
    "article": "ffebf3edffa0f2f8a836e941e85694eee496c99e9d66ec20e2a3ad480566f786",
    "ts": 1798820117.153557
+  },
+  {
+   "hash": "c48a7751f104e787dac0d6ff333cd32c2de908c9a0597fd81a0809e0d7018a58",
+   "article": "dafbd92816fa6ec3452edc03f6c159f2ea1f213e87fde8aa8d66fa4c7e18e64a",
+   "ts": 1798821048.2382772
+  },
+  {
+   "hash": "feb2abaf979e80c9df219d85b06e831cd75988acb0536aefb33dcb064f493a88",
+   "article": "a628e6e656e90bb448d3e160d4309e2e1c2326dde938f53ed07150bb0db4badf",
+   "ts": 1798821048.2382772
   }
  ],
  "posted": [
@@ -3083,13 +3093,60 @@
    "score": 3,
    "breaking": false,
    "ts": 1798815119.7900317
+  },
+  {
+   "en": [
+    "annual",
+    "bitcoin",
+    "decline",
+    "difficulty",
+    "first",
+    "industry",
+    "mining",
+    "posts",
+    "reshapes"
+   ],
+   "ru": [
+    "битко",
+    "вперв",
+    "год",
+    "добыч",
+    "меняе",
+    "отрас",
+    "поско",
+    "снизи",
+    "трудн"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Трудности с добычей биткоинов впервые за год снизились, поскольку ИИ меняет отрасль",
+   "score": 3,
+   "breaking": false,
+   "ts": 1798821049.8769615
+  },
+  {
+   "en": [],
+   "ru": [
+    "дейст",
+    "допла",
+    "перес",
+    "стейб",
+    "сша",
+    "хране"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Доплата за хранение стейблкоинов перестает действовать в США",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798821051.9102035
   }
  ],
  "last_evening_date": "2026-12-31",
  "milestone_last": {
-  "btc": 49106,
-  "eth": 1618.8,
-  "ton": 0.700403
+  "btc": 49161,
+  "eth": 1619.03,
+  "ton": 0.700955
  },
  "milestone_alerted": {
   "btc:50000": 1798735219.8392925,
@@ -3097,5 +3154,5 @@
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798820114
+ "last_check": 1798821039
 }
