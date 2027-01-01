@@ -1,6 +1,6 @@
 """Crypto news aggregator -> Telegram channel (Russian, link-free).
 
-Every run (GitHub Actions cron):
+Every run (scheduled or dispatched, serialized on main):
   * refreshes a pinned "market now" dashboard message;
   * posts price / milestone / volume / whale / risk-off alerts;
   * collects news from Russian and top-tier English crypto media, drops
@@ -18,6 +18,8 @@ Set DRY_RUN=1 to print messages instead of sending them.
 """
 
 import calendar
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import parse_qsl, urlencode, urlsplit
 import hashlib
 import html
 import json
@@ -84,20 +86,31 @@ FOMC_DECISION_DATES = [  # second (decision) day of each meeting
     "2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29",
     "2026-09-16", "2026-10-28", "2026-12-09",
     "2027-01-27", "2027-03-17", "2027-04-28", "2027-06-09", "2027-07-28",
-    "2027-09-15", "2027-10-27", "2027-12-08",
+    # Oct is strategy-only. Revised calendar, Nov 12, 2026:
+    # https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    "2027-09-15", "2027-11-17", "2028-01-26",
 ]
 US_CPI_DATES = [
     "2026-01-13", "2026-02-13", "2026-03-11", "2026-04-10", "2026-05-12",
     "2026-06-10", "2026-07-14", "2026-08-12", "2026-09-11", "2026-10-14",
     "2026-11-10", "2026-12-10",
+    "2027-01-13", "2027-02-11", "2027-03-10", "2027-04-13", "2027-05-12",
+    "2027-06-10", "2027-07-14", "2027-08-11", "2027-09-14", "2027-10-14",
+    "2027-11-10", "2027-12-10",
 ]
 CBR_RATE_DATES = [
     "2026-02-13", "2026-03-20", "2026-04-24", "2026-06-19", "2026-07-24",
     "2026-09-11", "2026-10-23", "2026-12-18",
+    "2027-02-12", "2027-03-19", "2027-04-30", "2027-06-11",
+    "2027-07-30", "2027-09-10", "2027-10-22", "2027-12-17",
 ]
 
 # (name, url, language, tier) - tier 2 = major outlet / official, 1 = secondary
 NEWS_FEEDS = [
+    ("РБК Крипто", "https://rssexport.rbc.ru/crypto/news/30/full.rss", "ru", 2),
+    ("Банк России", "https://www.cbr.ru/rss/RssPress", "ru", 2),
+    ("Ethereum Foundation", "https://blog.ethereum.org/feed.xml", "en", 2),
+    ("CFTC", "https://www.cftc.gov/RSS/RSSGP/rssgp.xml", "en", 2),
     ("ForkLog", "https://forklog.com/feed", "ru", 2),
     ("Bits.media", "https://bits.media/rss2/", "ru", 2),
     ("Incrypted", "https://incrypted.com/feed/", "ru", 2),
@@ -157,8 +170,30 @@ JUNK_RE = kw_regex([
     "прогноз цены", "прогноз курса", "реклама", "партнерский материал",
     "партнёрский материал", "на правах рекламы", "дайджест", "подкаст",
     "розыгрыш", "итоги недели", "технический анализ",
+    "чего аналитики ждут", "прогноз*", "предсказал*", "подборка", "чем заняться", "поздравляет",
+    "что ждет", "что ждёт", "чем запомнился", "итоги года", "колонка",
+    "лучшие криптовалюты", "прогнозирует", "с плечом", "лучшие и худшие",
+    "crystal ball", "predict*", "forecast*", "opinion", "price outlook",
+    "rumor*", "rumour*", "unconfirmed", "unverified", "allegedly", "suspected",
+    "слух*", "неподтвержден*", "неподтверждён*", "по неподтвержденным данным",
 ])
 
+PROMO_RE = kw_regex([
+    "sponsor*", "promoted", "advertorial", "paid post", "paid content", "partner content",
+    "affiliate link*", "referral link*", "exclusive offer", "sign up now", "giveaway*",
+    "prize pool", "trading cup", "trading competition", "promo code*", "presale*",
+    "pre-sale*", "buy now", "join now", "claim your", "casino*", "призов* фонд*",
+    "призов* пул*", "торгов* турнир*", "конкурс*", "промокод*", "реферальн*",
+    "партнерск* материал*", "партнёрск* материал*", "партнерск* проект*",
+    "партнёрск* проект*", "реклам*", "пресс-релиз*", "пригласил* пользователей",
+    "спонсорск*", "розыгрыш*", "пресейл*", "бонус за", "получи* бонус*", "erid",
+    "airdrop*", "эйрдроп*", "аирдроп*",
+])
+LINK_RE = re.compile(r"https?://|www\.|\bt\.me/|(?:^|\s)@\w{3,}", re.I)
+FEED_HOSTS = {name: urlsplit(url).hostname.removeprefix("www.") for name, url, *_ in NEWS_FEEDS}
+FEED_HOSTS.update({"РБК Крипто": "rbc.ru", "MarketWatch": "marketwatch.com", "Binance": "binance.com"})
+OFFICIAL = {"Банк России", "CFTC", "Ethereum Foundation", "Federal Reserve", "SEC"}
+ETH_UPDATE_RE = kw_regex(["upgrade*", "security", "validators", "mainnet", "testnet", "hard fork", "release*"])
 BREAKING_RE = kw_regex([
     "halts withdrawals", "suspends withdrawals", "pauses withdrawals",
     "freezes withdrawals", "bankrupt*", "insolven*", "all-time high",
@@ -260,6 +295,7 @@ RU_STOPWORDS = {
 # Google renders a few crypto terms differently from Russian crypto media.
 TRANSLATION_FIXES = [
     ("иткойн", "иткоин"),
+    ("инвесторы извлекают", "инвесторы выводят"),
     ("стабильных монет", "стейблкоинов"),
     ("стабильные монеты", "стейблкоины"),
     ("стабильная монета", "стейблкоин"),
@@ -283,7 +319,7 @@ HTML_TAG_RE = re.compile(r"<[^>]+>")
 WHITESPACE_RE = re.compile(r"\s+")
 BOILERPLATE_RE = re.compile(
     r"(?:The post .{0,300}? appeared first on .*$)|(?:Read more.*$)|"
-    r"(?:Continue reading.*$)|(?:Запись .{0,300}? впервые появилась .*$)|"
+    r"(?:Read the full story on CryptoSlate.*$)|(?:Continue reading.*$)|(?:Запись .{0,300}? впервые появилась .*$)|"
     r"(?:Сообщение .{0,300}? появились? сначала на .*$)",
     re.I,
 )
@@ -352,18 +388,18 @@ def plural_ru(n, one, few, many):
     return many
 
 
-def http_get_json(url, params=None, retries=1, timeout=15):
+def http_get_json(url, params=None, retries=1, timeout=8):
     for attempt in range(retries + 1):
         try:
             resp = requests.get(url, params=params, headers={"User-Agent": UA}, timeout=timeout)
             if resp.status_code == 429 and attempt < retries:
-                time.sleep(6)
+                time.sleep(2)
                 continue
             resp.raise_for_status()
             return resp.json()
         except Exception as e:
             if attempt >= retries:
-                print(f"GET {url.split('?')[0]} failed: {e}", file=sys.stderr)
+                print(f"GET {urlsplit(url).hostname} failed: {type(e).__name__}", file=sys.stderr)
     return None
 
 
@@ -375,9 +411,13 @@ def load_state():
 
 
 def save_state(state):
-    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
-    with open(STATE_PATH, "w") as f:
-        json.dump(state, f, indent=1, ensure_ascii=False)
+    if DRY_RUN and "STATE_PATH" not in os.environ:
+        return
+    os.makedirs(os.path.dirname(os.path.abspath(STATE_PATH)), exist_ok=True)
+    tmp = STATE_PATH + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1, ensure_ascii=False, allow_nan=False)
+    os.replace(tmp, STATE_PATH)
 
 
 def migrate_state(state):
@@ -548,7 +588,10 @@ def translate_batch(texts):
     if chunk:
         chunks.append(chunk)
 
+    deadline = time.monotonic() + 65
     for chunk in chunks:
+        if time.monotonic() >= deadline:
+            break
         for attempt in range(2):
             try:
                 translated = _translate_google([texts[i] for i in chunk])
@@ -556,21 +599,23 @@ def translate_batch(texts):
                     results[i] = tr
                 break
             except Exception as e:
-                print(f"Google translate failed (attempt {attempt + 1}): {e}", file=sys.stderr)
-                time.sleep(3)
+                print(f"Google translate failed (attempt {attempt + 1}): {type(e).__name__}", file=sys.stderr)
+                if time.monotonic() >= deadline:
+                    break
+                time.sleep(1)
         time.sleep(0.5)
 
     for i in todo:
-        if results[i] is None:
+        if results[i] is None and time.monotonic() < deadline:
             try:
                 results[i] = _translate_mymemory(texts[i])
             except Exception as e:
-                print(f"MyMemory translate failed: {e}", file=sys.stderr)
+                print(f"MyMemory translate failed: {type(e).__name__}", file=sys.stderr)
             time.sleep(0.5)
 
     for i in todo:
         tr = results[i]
-        if tr is not None and cyrillic_share(tr) < 0.3:
+        if tr is not None and (not isinstance(tr, str) or not CYRILLIC_RE.search(tr) or cyrillic_share(tr) < 0.3):
             results[i] = None  # translator echoed English back
         elif tr is not None:
             results[i] = polish_translation(tr)
@@ -580,12 +625,13 @@ def translate_batch(texts):
 # ----------------------------------------------------------------- telegram
 
 LAST_TELEGRAM_ERROR = ""
+TELEGRAM_FAILURES = 0
 
 
 def telegram_call(method, payload):
-    """Returns the parsed Telegram response on success, None on failure
-    (the error text is kept in LAST_TELEGRAM_ERROR)."""
-    global LAST_TELEGRAM_ERROR
+    """Only retry explicit rate limits. Never log a request URL, payload or response body."""
+    global LAST_TELEGRAM_ERROR, TELEGRAM_FAILURES
+    LAST_TELEGRAM_ERROR = ""
     if DRY_RUN:
         shown = payload.get("text") or payload.get("question") or ""
         print(f"\n--- [{method}] ---\n{shown}")
@@ -594,26 +640,32 @@ def telegram_call(method, payload):
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/{method}"
     for attempt in range(2):
         try:
-            resp = requests.post(url, json=payload, timeout=15)
-        except Exception as e:
-            LAST_TELEGRAM_ERROR = str(e)
-            print(f"Telegram {method} failed: {e}", file=sys.stderr)
-            return None
-        try:
+            resp = requests.post(url, json=payload, timeout=15, allow_redirects=False)
             data = resp.json()
-        except ValueError:
-            data = {}
-        if resp.status_code == 429 and attempt == 0:
-            time.sleep(data.get("parameters", {}).get("retry_after", 5) + 1)
-            continue
-        if resp.ok and data.get("ok"):
-            return data
-        desc = data.get("description", resp.text[:200])
-        if "message is not modified" in desc:
-            return {"ok": True, "result": {}}
-        LAST_TELEGRAM_ERROR = desc
-        print(f"Telegram {method} failed: {resp.status_code} {desc}", file=sys.stderr)
-        return None
+            if resp.status_code == 429 and attempt == 0:
+                wait = int(data.get("parameters", {}).get("retry_after", 5))
+                if 0 <= wait <= 35:
+                    time.sleep(wait + 1)
+                    continue
+            if resp.status_code == 200 and data.get("ok") is True:
+                result = data.get("result")
+                if method in {"sendMessage", "sendPoll"} and not (isinstance(result, dict) and result.get("message_id")):
+                    raise ValueError("missing message receipt")
+                print(f"Telegram {method}: HTTP 200 ok=true")
+                return data
+            desc = str(data.get("description", "")).lower()
+            if method == "editMessageText":
+                if "message is not modified" in desc:
+                    return {"ok": True, "result": {}}
+                if "message to edit not found" in desc or "message can't be edited" in desc:
+                    LAST_TELEGRAM_ERROR = "message not found"
+                    return None
+            LAST_TELEGRAM_ERROR = f"HTTP {resp.status_code}"
+        except Exception as exc:
+            LAST_TELEGRAM_ERROR = type(exc).__name__
+        break
+    TELEGRAM_FAILURES += 1
+    print(f"Telegram {method} failed: {LAST_TELEGRAM_ERROR}", file=sys.stderr)
     return None
 
 
@@ -776,7 +828,7 @@ def eth_rpc(method, params):
     for url in list(ETH_RPC_URLS):
         try:
             resp = requests.post(
-                url, json={"jsonrpc": "2.0", "method": method, "params": params, "id": 1}, timeout=15,
+                url, json={"jsonrpc": "2.0", "method": method, "params": params, "id": 1}, timeout=(3, 5),
             )
             resp.raise_for_status()
             data = resp.json()
@@ -851,7 +903,7 @@ def fng_hint(value):
     if value >= 75:
         return "рынок в эйфории, выше риск коррекции"
     if value <= 25:
-        return "паника — исторически время для аккуратных покупок"
+        return "индекс показывает крайний страх участников рынка"
     return ""
 
 
@@ -954,8 +1006,7 @@ def build_morning_report(market_data, global_data, fng, btc_net, cbr):
             "<b>Рынок в целом</b>",
             f"Капитализация: {fmt_big_usd(global_data['mcap'])} ({fmt_pct(global_data['mcap_change'])} за сутки)",
             f"Объём торгов за сутки: {fmt_big_usd(global_data['volume'])}",
-            f"Доля BTC: {fmt_num(global_data['btc_dom'], 1)}% · ETH: {fmt_num(global_data['eth_dom'], 1)}%"
-            " (рост доли BTC = деньги уходят из альткоинов в биткоин)",
+            f"Доля BTC: {fmt_num(global_data['btc_dom'], 1)}% · ETH: {fmt_num(global_data['eth_dom'], 1)}%",
             "",
         ]
         if "CoinGecko" not in sources:
@@ -981,7 +1032,7 @@ def build_morning_report(market_data, global_data, fng, btc_net, cbr):
     if stables or tvl:
         lines.append("<b>Деньги в крипте</b>")
         if stables:
-            direction = "приток новых денег" if stables["week_change"] >= 0 else "деньги выходят с рынка"
+            direction = "рост предложения" if stables["week_change"] >= 0 else "снижение предложения"
             lines.append(
                 f"Стейблкоины: {fmt_big_usd(stables['total'])} "
                 f"({fmt_big_usd(stables['week_change'], signed=True)} за неделю — {direction})"
@@ -1081,7 +1132,6 @@ def maybe_send_evening_digest(state, prices):
 
     cutoff = time.time() - 24 * 3600
     stories = [p for p in state["posted"] if p["ts"] >= cutoff and p.get("title")]
-    state["last_evening_date"] = day_key
     if not stories:
         return
     stories.sort(key=lambda p: (p.get("score", 0), p["ts"]), reverse=True)
@@ -1092,7 +1142,8 @@ def maybe_send_evening_digest(state, prices):
         lines.append(f"{mark} {escape_html(p['title'])}")
     if prices:
         lines += ["", format_price_line(prices)]
-    send_text("\n".join(lines))
+    if send_text("\n".join(lines)):
+        state["last_evening_date"] = day_key
 
 
 def maybe_send_weekly(state, market_data, prices):
@@ -1104,9 +1155,7 @@ def maybe_send_weekly(state, market_data, prices):
     week_key = now.strftime("%G-W%V")
     if state.get("last_weekly_week") == week_key:
         return
-    state["last_weekly_week"] = week_key
-
-    if market_data:
+    if market_data and state.get("weekly_report_sent") != week_key:
         coins = [
             c for c in market_data[:60]
             if c["symbol"].lower() not in STABLE_OR_WRAPPED
@@ -1123,14 +1172,18 @@ def maybe_send_weekly(state, market_data, prices):
         lines.append("🔴 Лидеры падения:")
         for c in reversed(coins[-3:]):
             lines.append(f"  {c['symbol'].upper()}: {fmt_pct(c['price_change_percentage_7d_in_currency'])}")
-        send_text("\n".join(lines))
+        if coins and send_text("\n".join(lines)):
+            state["weekly_report_sent"] = week_key
 
-    telegram_call("sendPoll", {
+    if state.get("weekly_poll_sent") != week_key and telegram_call("sendPoll", {
         "chat_id": CHAT_ID,
         "question": "Куда пойдёт BTC на этой неделе?",
         "options": ["🚀 Вверх", "🔻 Вниз", "➡️ Без изменений"],
         "is_anonymous": True,
-    })
+    }):
+        state["weekly_poll_sent"] = week_key
+    if state.get("weekly_report_sent") == state.get("weekly_poll_sent") == week_key:
+        state["last_weekly_week"] = week_key
 
 
 # ------------------------------------------------------------------ alerts
@@ -1158,7 +1211,8 @@ def check_price_alert(state, prices):
             arrow = "🚀" if pct > 0 else "🔻"
             alerts.append(f"{arrow} {sym}: {fmt_pct(pct)} за {period} ({fmt_price(old)} → {fmt_price(new)})")
     if alerts:
-        send_text("⚡ <b>Резкое движение цены</b>\n\n" + "\n".join(alerts))
+        if not send_text("⚡ <b>Резкое движение цены</b>\n\n" + "\n".join(alerts)):
+            return
 
     state["price_alert_baseline"] = {"btc": prices["btc"]["usd"], "eth": prices["eth"]["usd"], "ts": now}
 
@@ -1186,9 +1240,11 @@ def check_price_milestones(state, prices):
         # Price hovering around a round number would otherwise alert every run.
         if now - alerted.get(key, 0) < MILESTONE_REPEAT_SECONDS:
             continue
-        alerted[key] = now
         arrow, verb = ("🚀", "пробивает") if up else ("⚠️", "падает ниже")
-        send_text(f"{arrow} <b>{MILESTONE_NAME[sym]} {verb} {fmt_price(boundary)}</b>")
+        if send_text(f"{arrow} <b>{MILESTONE_NAME[sym]} {verb} {fmt_price(boundary)}</b>"):
+            alerted[key] = now
+        else:
+            last[sym] = prev
 
     for key in [k for k, ts in alerted.items() if now - ts > 2 * MILESTONE_REPEAT_SECONDS]:
         del alerted[key]
@@ -1219,7 +1275,8 @@ def check_volume_spike(state, market_data):
             if pct >= VOLUME_SPIKE_PCT:
                 alerts.append(f"📊 {sym}: суточный объём торгов {fmt_pct(pct, 0)} за ~{hours} ч")
     if alerts:
-        send_text("⚠️ <b>Аномальный объём торгов</b>\n\n" + "\n".join(alerts))
+        if not send_text("⚠️ <b>Аномальный объём торгов</b>\n\n" + "\n".join(alerts)):
+            return
 
     state["volume_baseline"] = {"btc": btc["total_volume"], "eth": eth["total_volume"], "ts": now}
 
@@ -1232,8 +1289,8 @@ def check_risk_off(state, indices):
     if worst <= RISK_OFF_THRESHOLD_PCT and not active:
         lines = ["⚠️ <b>Распродажа на фондовом рынке</b>", "", "Падение индексов США часто тянет крипту вниз:"]
         lines += [f"{name}: {fmt_pct(pct)}" for name, pct in indices.items()]
-        send_text("\n".join(lines))
-        state["risk_off_active"] = True
+        if send_text("\n".join(lines)):
+            state["risk_off_active"] = True
     elif worst > RISK_OFF_RECOVERY_PCT and active:
         state["risk_off_active"] = False
 
@@ -1284,8 +1341,12 @@ def collect_eth_usdt_whales(state, prices):
     seen, lines = _whale_seen(state), []
     eth_usd = prices["eth"]["usd"] if prices else None
     if eth_usd:
+        deadline = time.monotonic() + 55
         failures = 0
         for block_num in range(from_block, latest + 1):
+            if time.monotonic() > deadline:
+                print("ETH scan time budget reached", file=sys.stderr)
+                break
             try:
                 block = eth_rpc("eth_getBlockByNumber", [hex(block_num), True])
                 failures = 0
@@ -1323,12 +1384,15 @@ def collect_eth_usdt_whales(state, prices):
 
 
 def send_whale_alerts(state, prices):
-    lines = collect_btc_whales(state, prices) + collect_eth_usdt_whales(state, prices)
+    pending = dict(state, whale_seen=list(state.get("whale_seen", [])))
+    lines = collect_btc_whales(pending, prices) + collect_eth_usdt_whales(pending, prices)
     if lines:
-        send_text(
+        if not send_text(
             f"🐳 <b>Крупные переводы в блокчейне (от {fmt_big_usd(WHALE_USD_THRESHOLD)})</b>\n\n"
             + "\n".join(lines[:6])
-        )
+        ):
+            return
+    state.update(pending)
 
 
 # ------------------------------------------------------------------- news
@@ -1341,34 +1405,48 @@ def parse_published(entry):
     return None
 
 
-def fetch_feed_entries():
-    collected = []
-    for source, url, lang, tier in NEWS_FEEDS:
-        try:
-            resp = requests.get(url, headers={"User-Agent": UA}, timeout=15)
-            resp.raise_for_status()
-            parsed = feedparser.parse(resp.content)
-        except Exception as e:
-            print(f"Feed {source} failed: {e}", file=sys.stderr)
-            continue
+def fetch_feed(feed):
+    source, url, lang, tier = feed
+    try:
+        resp = requests.get(url, headers={"User-Agent": UA}, timeout=(4, 9))
+        resp.raise_for_status()
+        if urlsplit(resp.url).scheme != "https" or len(resp.content) > 8_000_000:
+            raise ValueError("invalid feed")
+        parsed = feedparser.parse(resp.content)
+        items = []
         for entry in parsed.entries[:30]:
             title = clean_text(entry.get("title", ""))
             link = entry.get("link", "").strip()
             if not title or not link:
                 continue
-            collected.append({
-                "source": source, "lang": lang, "tier": tier, "official": False,
-                "title": title, "link": link,
-                "summary": clean_text(entry.get("summary", "")),
+            items.append({
+                "source": source, "lang": lang, "tier": tier, "official": source in OFFICIAL,
+                "title": title, "link": link, "summary": clean_text(entry.get("summary", "")),
+                "tags": " ".join(tag.get("term", "") for tag in entry.get("tags", [])),
                 "published": parse_published(entry),
             })
-    return collected
+        recent = sum(is_fresh(i["published"]) for i in items)
+        print(f"Feed {source}: {len(items)} items, {recent} recent")
+        return items
+    except Exception as exc:
+        code = getattr(getattr(exc, "response", None), "status_code", "")
+        print(f"Feed {source} unavailable: {type(exc).__name__} {code}", file=sys.stderr)
+        return []
+
+
+def fetch_feed_entries():
+    # Keep feed order deterministic when several sources respond at once.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        batches = list(pool.map(fetch_feed, NEWS_FEEDS))
+    if not any(batches):
+        raise RuntimeError("no RSS sources available")
+    return [item for batch in batches for item in batch]
 
 
 def fetch_binance_entries():
     data = http_get_json(
         "https://www.binance.com/bapi/composite/v1/public/cms/article/list/query",
-        params={"type": 1, "pageNo": 1, "pageSize": 15},
+        params={"type": 1, "pageNo": 1, "pageSize": 15}, retries=0, timeout=6,
     )
     collected = []
     for catalog in ((data or {}).get("data") or {}).get("catalogs", []):
@@ -1390,21 +1468,59 @@ def fetch_binance_entries():
     return collected
 
 
+def is_fresh(ts):
+    return isinstance(ts, (float, int)) and -300 <= time.time() - ts <= MAX_ENTRY_AGE_HOURS * 3600
+
+
+def article_key(item):
+    # Authenticate article origin; strip trackers but keep identifiers in the query.
+    try:
+        url = urlsplit(item["link"])
+        host = (url.hostname or "").removeprefix("www.")
+        if url.scheme not in {"https", "http"} or host != FEED_HOSTS.get(item["source"]):
+            return None
+        if url.username or url.password or url.port or not url.path.strip("/"):
+            return None
+        args = sorted((k, v) for k, v in parse_qsl(url.query)
+                      if not k.lower().startswith(("utm_", "fbclid", "gclid", "ref_src")))
+        return entry_hash(host + url.path.rstrip("/") + "?" + urlencode(args), "")
+    except ValueError:
+        return None
+
+
 def select_candidates(entries, seen_hashes):
-    cutoff = time.time() - MAX_ENTRY_AGE_HOURS * 3600
-    out = []
-    for e in entries:
-        e["hash"] = entry_hash(e["link"], e["title"])
-        if e["hash"] in seen_hashes:
+    out, unique = [], set()
+    for raw in entries:
+        e = dict(raw)
+        if not is_fresh(e["published"]) or not 12 <= len(e["title"]) <= 260:
             continue
-        if e["published"] and e["published"] < cutoff:
+        e["hash"] = entry_hash(e["link"], e["title"])
+        e["article"] = article_key(e)
+        if not e["article"] or e["article"] in unique or {e["hash"], e["article"]} & seen_hashes:
             continue
         text = f"{e['title']} {e['summary']}"
-        if JUNK_RE.search(e["title"]):
+        meta = e.get("tags", "")
+        if JUNK_RE.search(e["title"]) or PROMO_RE.search(f"{text} {meta}"):
             continue
-        if not e["official"] and not RELEVANCE_RE.search(text):
+        if re.search(r"\b(rumou?rs?|unconfirmed|unverified|по слухам|по неподтвержд[её]нным)\b", text, re.I):
             continue
-        e["summary"] = short_summary(e["summary"], e["title"], e["lang"])
+        if re.search(r"/(sponsored|promo|press-releases?|partner|advertorial|opinion)/", e["link"], re.I) and not e["official"]:
+            continue
+        if LINK_RE.search(e["title"]) or e["title"].rstrip("»”").endswith("?"):
+            continue
+        if e["lang"] == "ru" and not mostly_cyrillic(e["title"]):
+            continue
+        if e["source"] == "Ethereum Foundation":
+            if not ETH_UPDATE_RE.search(text):
+                continue
+        elif e["source"] != "Binance" and not RELEVANCE_RE.search(text):
+            continue
+        if e["source"] == "Банк России" and not RELEVANCE_RE.search(e["title"]):
+            continue
+        if e["source"] == "РБК Крипто" and "/crypto/news/" not in e["link"]:
+            continue
+        unique.add(e["article"])
+        e["summary"] = "" if LINK_RE.search(e["summary"]) else short_summary(e["summary"], e["title"], e["lang"])
         e["en"] = en_tokens(e["title"]) if e["lang"] == "en" else set()
         e["ru"] = ru_stems(e["title"]) if e["lang"] == "ru" else set()
         e["nums"] = big_numbers(f"{e['title']} {e['summary']}")
@@ -1418,6 +1534,9 @@ def same_story(a, b):
     for key, threshold in (("en", EN_DUP_THRESHOLD), ("ru", RU_DUP_THRESHOLD)):
         if a[key] and b[key]:
             sim = jaccard(a[key], b[key])
+            if (key == "ru" and sim >= 0.23 and len(a[key] & b[key]) >= 5
+                    and sum(not w.isdigit() for w in a[key] & b[key]) >= 3):
+                return True
             if sim >= threshold:
                 return True
             # Differently worded headlines about one event still quote the
@@ -1498,7 +1617,7 @@ def translate_stories(stories):
         texts += [s["rep"]["title"], s["rep"]["summary"]]
     results = translate_batch(texts) if texts else []
     for i, s in enumerate(jobs):
-        s["title_ru"] = results[2 * i]
+        s["title_ru"] = results[2 * i] or None
         s["summary_ru"] = results[2 * i + 1] or ""
 
 
@@ -1512,9 +1631,10 @@ def format_news(story, prices):
     tags = [tag for rx, tag in TAG_RULES if rx.search(headlines)][:5]
     footer = [sentiment] if sentiment else []
     footer += tags
-    if story["sources"] >= 2:
-        n = story["sources"]
-        footer.append(f"✅ {n} {plural_ru(n, 'источник', 'источника', 'источников')}")
+    sources = list(dict.fromkeys([story["rep"]["source"]] + [i["source"] for i in story["items"]]))
+    if len(sources) >= 2:
+        n = len(sources)
+        footer.append(f"{n} {plural_ru(n, 'источник', 'источника', 'источников')}")
 
     parts = []
     if story["breaking"]:
@@ -1522,6 +1642,8 @@ def format_news(story, prices):
     parts.append(f"<b>{escape_html(title)}</b>")
     if summary:
         parts.append(f"\n{escape_html(summary)}")
+    names = ", ".join(sources[:3])
+    parts.append(f"\n<i>{escape_html(names)}</i>")
     if prices:
         parts.append(f"\n{format_price_line(prices)}")
     if footer:
@@ -1530,15 +1652,20 @@ def format_news(story, prices):
 
 
 def process_news(state, prices, bootstrap):
-    entries = fetch_feed_entries() + fetch_binance_entries()
-    seen_hashes = {it["hash"] for it in state["seen"]}
+    entries = fetch_feed_entries()
+    try:
+        entries.extend(fetch_binance_entries())
+    except Exception as exc:
+        print(f"Binance unavailable: {type(exc).__name__}", file=sys.stderr)
+    seen_hashes = {it["hash"] for it in state["seen"]} | {it.get("article") for it in state["seen"]}
     now = time.time()
 
     def mark_seen(items):
         for it in items:
             if it["hash"] not in seen_hashes:
                 seen_hashes.add(it["hash"])
-                state["seen"].append({"hash": it["hash"], "ts": now})
+                seen_hashes.add(it["article"])
+                state["seen"].append({"hash": it["hash"], "article": it["article"], "ts": now})
 
     candidates = select_candidates(entries, seen_hashes)
     if bootstrap:
@@ -1557,7 +1684,10 @@ def process_news(state, prices, bootstrap):
     for s in stories:
         score_story(s)
         s["rep"] = pick_representative(s)
-    stories.sort(key=lambda s: s["score"], reverse=True)
+    def priority(s):
+        return s["score"], max(i["published"] for i in s["items"])
+
+    stories.sort(key=priority, reverse=True)
 
     shortlist = [s for s in stories if s["score"] >= MIN_STORY_SCORE][: MAX_NEWS_PER_RUN * 2]
     if DRY_RUN:
@@ -1595,13 +1725,20 @@ def process_news(state, prices, bootstrap):
             mark_seen(s["items"])
         else:
             merged.append(s)
-    merged.sort(key=lambda s: s["score"], reverse=True)
+    merged.sort(key=priority, reverse=True)
 
     sent = 0
     for s in merged:
         if s["title_ru"] is None:
-            print(f"Postponed (no translation): {s['rep']['title'][:80]}", file=sys.stderr)
+            print(f"Postponed (no translation): {s['rep']['source']}", file=sys.stderr)
             continue
+        if s["sources"] < 2 and max(i["tier"] for i in s["items"]) < 2:
+            # Can corroborate a primary outlet on the next check.
+            continue
+        if not CYRILLIC_RE.search(s["title_ru"]) or LINK_RE.search(s["title_ru"]) or PROMO_RE.search(s["title_ru"]):
+            continue
+        if LINK_RE.search(s["summary_ru"]) or PROMO_RE.search(s["summary_ru"]):
+            s["summary_ru"] = ""
         if sent >= MAX_NEWS_PER_RUN:
             mark_seen(s["items"])
             continue
@@ -1616,6 +1753,10 @@ def process_news(state, prices, bootstrap):
                 "title": s["title_ru"], "score": s["score"],
                 "breaking": s["breaking"], "ts": time.time(),
             })
+            save_state(state)
+            age_minutes = int((time.time() - s["rep"]["published"]) / 60)
+            action = "preview" if DRY_RUN else "delivered"
+            print(f"News {action}: {s['rep']['source']}, age={age_minutes}m, sources={s['sources']}")
             time.sleep(0 if DRY_RUN else SEND_DELAY_SECONDS)
     print(f"News: {len(entries)} fetched, {len(candidates)} candidates, "
           f"{len(stories)} stories, {sent} sent.")
@@ -1629,31 +1770,53 @@ def main():
     migrate_state(state)
     prune_state(state)
     bootstrap = not state.get("bootstrapped", False)
+    started = time.time()
+    if not DRY_RUN and 0 <= started - state.get("last_check", 0) < 240:
+        print("Another trigger already completed this check.")
+        return
+    errors = []
 
-    prices = get_prices()
-    market_data = get_market_data()
-    global_data = get_global()
-    fng = get_fear_greed()
-    btc_net = get_btc_network()
-    cbr = get_cbr_usd()
+    def run_step(func, *args):
+        try:
+            return func(*args)
+        except Exception as exc:
+            errors.append(func.__name__)
+            print(f"Step {func.__name__} failed: {type(exc).__name__}", file=sys.stderr)
+            return None
+        finally:
+            save_state(state)
 
-    update_pinned_ticker(state, prices, global_data, fng, btc_net, cbr)
+    # Start with news: timeouts on optional dashboards and blockchain RPCs
+    # must not hold up delivery or discard already confirmed stories.
+    prices = run_step(get_prices)
+    sent = run_step(process_news, state, prices, bootstrap)
+    if sent is not None:
+        state["bootstrapped"] = True
+    elif bootstrap:
+        raise SystemExit(1)
+    print(f"News check finished in {time.time() - started:.1f}s")
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures = [pool.submit(func) for func in
+                   (get_market_data, get_global, get_fear_greed, get_btc_network, get_cbr_usd)]
+        market, global_data, fng, btc_net, cbr = [run_step(f.result) for f in futures]
+    run_step(update_pinned_ticker, state, prices, global_data, fng, btc_net, cbr)
     if not bootstrap:
-        check_price_alert(state, prices)
-        check_price_milestones(state, prices)
-        check_volume_spike(state, market_data)
-        send_whale_alerts(state, prices)
-        check_risk_off(state, get_index_data())
+        run_step(check_price_alert, state, prices)
+        run_step(check_price_milestones, state, prices)
+        run_step(check_volume_spike, state, market)
+        run_step(maybe_send_morning_report, state, market, global_data, fng, btc_net, cbr)
+        run_step(maybe_send_evening_digest, state, prices)
+        run_step(maybe_send_weekly, state, market, prices)
+        run_step(check_risk_off, state, run_step(get_index_data))
+        run_step(send_whale_alerts, state, prices)
 
-    process_news(state, prices, bootstrap)
-
-    if not bootstrap:
-        maybe_send_morning_report(state, market_data, global_data, fng, btc_net, cbr)
-        maybe_send_evening_digest(state, prices)
-        maybe_send_weekly(state, market_data, prices)
-
-    state["bootstrapped"] = True
+    if not errors and not TELEGRAM_FAILURES:
+        state["last_check"] = int(started)
     save_state(state)
+    print(f"Check finished in {time.time() - started:.1f}s, "
+          f"step errors={len(errors)}, Telegram failures={TELEGRAM_FAILURES}")
+    if errors or TELEGRAM_FAILURES:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
