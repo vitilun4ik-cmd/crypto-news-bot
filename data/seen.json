@@ -25,7 +25,7 @@
   "eth": 5658976662,
   "ts": 1798826830.7262676
  },
- "last_eth_block": 26759086,
+ "last_eth_block": 26759126,
  "risk_off_active": false,
  "seen": [
   {
@@ -1001,6 +1001,16 @@
    "hash": "28a8ce8969266dbc9fe0708316893e2569c4abea964ceb37167c2a886e36da11",
    "article": "0ce982c26ddfcc484e98e3c525620f2ece16a1de2e69752dd5a50c3702ef812f",
    "ts": 1798823716.1568289
+  },
+  {
+   "hash": "a84bb0e2fb3d7f7565e3071d48df0251297971df8b20876eda3167abd614e183",
+   "article": "c312745e39fae3dc636b03545ae848cebbc08b6fc81ef671aa16bca3458da114",
+   "ts": 1798827313.8424888
+  },
+  {
+   "hash": "9b66dd0dcdf10aae02b0e8f867f37d9d87bc5d3115f05cb70a9f4de7b18b6d04",
+   "article": "b690d7405a3bde5d9d0eca0583cfc71dba36b8d57c93772d128ed08beaf9daa8",
+   "ts": 1798827313.8424888
   }
  ],
  "posted": [
@@ -3149,18 +3159,57 @@
    "score": 2,
    "breaking": false,
    "ts": 1798821051.9102035
+  },
+  {
+   "en": [
+    "brown",
+    "charge",
+    "congress",
+    "crash",
+    "crypto",
+    "party",
+    "poised",
+    "take",
+    "warren",
+    "waters",
+    "year"
+   ],
+   "ru": [
+    "браун",
+    "возьм",
+    "год",
+    "готов",
+    "конгр",
+    "крипт",
+    "новый",
+    "ответ",
+    "парти",
+    "поско",
+    "разва",
+    "себя",
+    "уорре",
+    "уотер"
+   ],
+   "nums": [
+    "100"
+   ],
+   "names": [],
+   "title": "Новый год, новый Конгресс готов развалить партию криптовалют, поскольку Уоррен, Уотерс и Браун возьмут на себя ответственность",
+   "score": 5,
+   "breaking": true,
+   "ts": 1798827315.540105
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 49147,
-  "eth": 1618.58,
-  "ton": 0.703491
+  "btc": 49075,
+  "eth": 1614.81,
+  "ton": 0.702988
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798826433
+ "last_check": 1798827310
 }
