@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 49161,
-  "eth": 1619.03,
-  "ts": 1798821438.5826342
+  "btc": 49249,
+  "eth": 1624.11,
+  "ts": 1798823719.0892963
  },
  "whale_seen": [
   {
@@ -21,7 +21,7 @@
   "eth": 5994310754,
   "ts": 1798822829.9237096
  },
- "last_eth_block": 26758755,
+ "last_eth_block": 26758828,
  "risk_off_active": false,
  "seen": [
   {
@@ -992,6 +992,11 @@
    "hash": "feb2abaf979e80c9df219d85b06e831cd75988acb0536aefb33dcb064f493a88",
    "article": "a628e6e656e90bb448d3e160d4309e2e1c2326dde938f53ed07150bb0db4badf",
    "ts": 1798821048.2382772
+  },
+  {
+   "hash": "28a8ce8969266dbc9fe0708316893e2569c4abea964ceb37167c2a886e36da11",
+   "article": "0ce982c26ddfcc484e98e3c525620f2ece16a1de2e69752dd5a50c3702ef812f",
+   "ts": 1798823716.1568289
   }
  ],
  "posted": [
@@ -3144,14 +3149,14 @@
  ],
  "last_evening_date": "2026-12-31",
  "milestone_last": {
-  "btc": 49062,
-  "eth": 1613.93,
-  "ton": 0.701656
+  "btc": 49249,
+  "eth": 1624.11,
+  "ton": 0.704478
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798822815
+ "last_check": 1798823712
 }
