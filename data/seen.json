@@ -10,6 +10,10 @@
   {
    "hash": "0xe643fc31e865b8c607113fce57175d10cffa65ae10c84e60d3d1d5fead753317:0x31c",
    "ts": 1798824626.3563547
+  },
+  {
+   "hash": "0x8b0faa37d588da00aff61a9a5a8852033d6bf2c4566058b64e8f2c0fda9f0775",
+   "ts": 1798843520.6013052
   }
  ],
  "volume_baseline": {
@@ -17,7 +21,7 @@
   "eth": 6050601103,
   "ts": 1798842627.933291
  },
- "last_eth_block": 26760394,
+ "last_eth_block": 26760467,
  "risk_off_active": false,
  "seen": [
   {
@@ -2868,14 +2872,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 47869,
-  "eth": 1573.7,
-  "ton": 0.696743
+  "btc": 47366,
+  "eth": 1559.58,
+  "ton": 0.69161
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798842620
+ "last_check": 1798843514
 }
