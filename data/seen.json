@@ -30,6 +30,10 @@
   {
    "hash": "0x8672dd475884fd3cc05ee186109f9921aee31465eb132c24854362f43c869f96:0x1ca",
    "ts": 1798890324.3149564
+  },
+  {
+   "hash": "0xd5156ebd1f9605ae19a3091edbbba5c05dc188cbd2ca6b7d5160eb6893f55ef4",
+   "ts": 1798891240.2305067
   }
  ],
  "volume_baseline": {
@@ -37,7 +41,7 @@
   "eth": 7149099703,
   "ts": 1798888542.9675407
  },
- "last_eth_block": 26764336,
+ "last_eth_block": 26764412,
  "risk_off_active": false,
  "seen": [
   {
@@ -794,6 +798,11 @@
    "hash": "7792926fe656e8369660d8968f9c7fdaa354a6812013971c0eaff7b7f452f038",
    "article": "2d68d10b70e4b4dc5b4fe47da387fd5a9eb18c42d2a62d209724922becb177bd",
    "ts": 1798883118.7096088
+  },
+  {
+   "hash": "0d2cebad864c722d47b77adac5ff5a5fec81eac9fec5eef8677eb451267cb3db",
+   "article": "cd1caab559835db29103fe14842419b8d407224512184b04d1b2533f9db226ef",
+   "ts": 1798891233.7293925
   }
  ],
  "posted": [
@@ -2684,16 +2693,38 @@
    "score": 2,
    "breaking": false,
    "ts": 1798883120.1758323
+  },
+  {
+   "en": [],
+   "ru": [
+    "14",
+    "2027",
+    "crypto",
+    "franklin",
+    "главн",
+    "год",
+    "крипт",
+    "спрог",
+    "тренд"
+   ],
+   "nums": [],
+   "names": [
+    "franklin"
+   ],
+   "title": "Franklin Crypto спрогнозировала 14 главных трендов криптоиндустрии на 2027 год",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798891234.1296706
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 47109,
-  "eth": 1529.46,
-  "ton": 0.671257
+  "btc": 47136,
+  "eth": 1530.63,
+  "ton": 0.671798
  },
  "milestone_alerted": {},
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-02",
- "last_check": 1798890312
+ "last_check": 1798891216
 }
