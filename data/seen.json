@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46898,
-  "eth": 1521.87,
-  "ts": 1798880423.982221
+  "btc": 47028,
+  "eth": 1525.03,
+  "ts": 1798883123.2515562
  },
  "whale_seen": [
   {
@@ -29,7 +29,7 @@
   "eth": 7652536575,
   "ts": 1798880423.9867792
  },
- "last_eth_block": 26763666,
+ "last_eth_block": 26763740,
  "risk_off_active": false,
  "seen": [
   {
@@ -781,6 +781,11 @@
    "hash": "458121981c778e78af495410144786808ffddcea0e2aedd1abbd05aa8cd9ac38",
    "article": "a385f50e31df79bac77f6ec6b7317017d3316638d14e164146b48ede6c8b26e1",
    "ts": 1798882219.4529746
+  },
+  {
+   "hash": "7792926fe656e8369660d8968f9c7fdaa354a6812013971c0eaff7b7f452f038",
+   "article": "2d68d10b70e4b4dc5b4fe47da387fd5a9eb18c42d2a62d209724922becb177bd",
+   "ts": 1798883118.7096088
   }
  ],
  "posted": [
@@ -2655,18 +2660,34 @@
    "score": 2,
    "breaking": false,
    "ts": 1798882219.805074
+  },
+  {
+   "en": [],
+   "ru": [
+    "артур",
+    "всю",
+    "крипт",
+    "распр",
+    "хейс"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Артур Хейс распродал всю криптовалюту",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798883120.1758323
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 46981,
-  "eth": 1524.94,
-  "ton": 0.664049
+  "btc": 47028,
+  "eth": 1525.03,
+  "ton": 0.664915
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-02",
- "last_check": 1798882213
+ "last_check": 1798883116
 }
