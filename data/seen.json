@@ -22,6 +22,10 @@
   {
    "hash": "0x7f5c2d0a22e3c763efcb58423019ecd612c7d3d75efa37f9e73ad5e8d88c9900",
    "ts": 1798846645.9186132
+  },
+  {
+   "hash": "0x50a6cf2465d5dc7b411599257c93e103dbd7dc09592bb725f9728b2e3ee9925f:0x61",
+   "ts": 1798851649.999148
   }
  ],
  "volume_baseline": {
@@ -29,7 +33,7 @@
   "eth": 6785964080,
   "ts": 1798850721.82304
  },
- "last_eth_block": 26761063,
+ "last_eth_block": 26761140,
  "risk_off_active": false,
  "seen": [
   {
@@ -783,6 +787,16 @@
    "hash": "79790621f40fe786a60e956b8186bd64b240a0b70bd9f094b1c21d1aa1478b33",
    "article": "ce1ab3b38f8cfc7da0970182c615899d669bab195d1269eb3c9aedabfba1ce01",
    "ts": 1798845316.7047043
+  },
+  {
+   "hash": "1ea8446f6a4ef03c9e4fec67c70c70cb76cf1e59af2733a3d9426c0e8a03e1be",
+   "article": "d70936dbbc1a0da331bfec3463cc39da0ae8120361ba46b70d6ff1ef52224388",
+   "ts": 1798851638.9069836
+  },
+  {
+   "hash": "a7344e02feeaaf830b4f7d762d6d7a33e8d97f9073a929f60af3f37bddab7ebf",
+   "article": "08975093ef431a98de963405624a40de1bf27c0473603e1a562481153eebd64a",
+   "ts": 1798851638.9069836
   }
  ],
  "posted": [
@@ -2627,18 +2641,54 @@
    "score": 2,
    "breaking": false,
    "ts": 1798845318.69575
+  },
+  {
+   "en": [
+    "bitcoin",
+    "climb",
+    "iran",
+    "israel",
+    "launch",
+    "oil",
+    "prices",
+    "slides",
+    "strikes"
+   ],
+   "ru": [
+    "аннул",
+    "битко",
+    "израи",
+    "ирану",
+    "нанос",
+    "нефть",
+    "новог",
+    "новые",
+    "падае",
+    "поско",
+    "расту",
+    "рост",
+    "сша",
+    "удары",
+    "цены"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Цены на нефть растут, биткоин падает, поскольку США и Израиль наносят новые удары по Ирану",
+   "score": 4,
+   "breaking": false,
+   "ts": 1798851641.1777937
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 46615,
-  "eth": 1528.05,
-  "ton": 0.672387
+  "btc": 46806,
+  "eth": 1534.24,
+  "ton": 0.672469
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798850716
+ "last_check": 1798851629
 }
