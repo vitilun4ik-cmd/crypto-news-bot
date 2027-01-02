@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46971,
-  "eth": 1528.02,
-  "ts": 1798871423.1802187
+  "btc": 46919,
+  "eth": 1525.49,
+  "ts": 1798873225.1220584
  },
  "whale_seen": [
   {
@@ -34,6 +34,10 @@
   {
    "hash": "0x7906f90233ad6b6c0f11a80a6609963a938ccd83d5b0b2a1fbe1a2ab4a689b0f:0x2c6",
    "ts": 1798869639.9397135
+  },
+  {
+   "hash": "0x73ba1525adcff79579e9eee6f177a195a78720e6077c08af5f28adead5afa489:0x0",
+   "ts": 1798873230.7621572
   }
  ],
  "volume_baseline": {
@@ -41,41 +45,9 @@
   "eth": 7474169079,
   "ts": 1798871423.1849334
  },
- "last_eth_block": 26762883,
+ "last_eth_block": 26762922,
  "risk_off_active": false,
  "seen": [
-  {
-   "hash": "f1baf7ed0e38de4422f8dea0b32e962190e9dac8ad0f349014a79fdf5eed875a",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "701678e5450ffa8758d9d488f92854b9cc32d2a2967746c2117a7961081eb02e",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "5f80ce9d99f05f9be39a909684254e40b1758b5725ac55c72383d82b0a5a66e3",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "606daf2a95be6e49c0c12845bbfd360f4e2bd578e86c15dfac578967b9a1a62e",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "6dd42ccbf624f6e067f28323df5f1052534f74996226a382a5de07c29c21a226",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "fcd98e7247c53e9d7591198589ca1355965fdd256742f168525f09ff522522bc",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "3dc179c2cd806dba2937c58d931894233f4261c7535eccfb81a7daf39b0058cd",
-   "ts": 1798613208.9703462
-  },
-  {
-   "hash": "603c6f3c83e0760ddb8ce94c3f5c81093cf70701ddb47f19b476ec1fbd59e815",
-   "ts": 1798613208.9703462
-  },
   {
    "hash": "69ee9d45f4d0c36dba5a6f43b7907e86a783ecea4c762b08a05be02bdeb0004b",
    "ts": 1798641853.4307976
@@ -813,108 +785,6 @@
   }
  ],
  "posted": [
-  {
-   "en": [],
-   "ru": [
-    "21shares",
-    "dogecoin",
-    "etf",
-    "ethereum",
-    "solana",
-    "закры",
-    "решил",
-    "сша"
-   ],
-   "nums": [],
-   "names": [
-    "dogecoin",
-    "shares",
-    "solana"
-   ],
-   "title": "21Shares решила закрыть ETF на Ethereum, Solana и Dogecoin в США",
-   "score": 3,
-   "breaking": false,
-   "ts": 1798613210.2007258
-  },
-  {
-   "en": [],
-   "ru": [
-    "агост",
-    "битко",
-    "джон",
-    "накам",
-    "разбл",
-    "сатош",
-    "удаст"
-   ],
-   "nums": [],
-   "names": [],
-   "title": "Биткоины Сатоши Накамото удастся разблокировать — Джон Д'Агостино",
-   "score": 3,
-   "breaking": false,
-   "ts": 1798613212.2356813
-  },
-  {
-   "en": [],
-   "ru": [
-    "coinbase",
-    "битко",
-    "дирек",
-    "лишни",
-    "милли",
-    "нашли",
-    "перес",
-    "сатош"
-   ],
-   "nums": [
-    "800"
-   ],
-   "names": [
-    "coinbase"
-   ],
-   "title": "У Сатоши нашли лишний миллиард: директор Coinbase пересчитал его биткоины",
-   "score": 2,
-   "breaking": false,
-   "ts": 1798613214.2784345
-  },
-  {
-   "en": [
-    "aave",
-    "bitcoin",
-    "capacity",
-    "chainlink",
-    "coinbase",
-    "deposits",
-    "expanding",
-    "restricts",
-    "while",
-    "wrapped"
-   ],
-   "ru": [
-    "aave",
-    "chainlink",
-    "coinbase",
-    "битко",
-    "возмо",
-    "депоз",
-    "огран",
-    "однов",
-    "расши",
-    "упако"
-   ],
-   "nums": [
-    "000"
-   ],
-   "names": [
-    "aave",
-    "chainlink",
-    "coinbase"
-   ],
-   "title": "Aave ограничивает депозиты Chainlink, одновременно расширяя возможности для биткоинов, упакованных Coinbase",
-   "score": 2,
-   "breaking": false,
-   "ts": 1798613216.3217418
-  },
   {
    "en": [],
    "ru": [
@@ -2719,14 +2589,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 46885,
-  "eth": 1524.64,
-  "ton": 0.67107
+  "btc": 46919,
+  "eth": 1525.49,
+  "ton": 0.670617
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-02",
- "last_check": 1798872339
+ "last_check": 1798873214
 }
