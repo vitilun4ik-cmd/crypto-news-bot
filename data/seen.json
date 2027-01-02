@@ -8,10 +8,6 @@
  },
  "whale_seen": [
   {
-   "hash": "0x8b0faa37d588da00aff61a9a5a8852033d6bf2c4566058b64e8f2c0fda9f0775",
-   "ts": 1798843520.6013052
-  },
-  {
    "hash": "0x9cc8c50c4784785d977b4db941f029c7af40812918607e3b0fd9d0b7b7f95402",
    "ts": 1798845325.315418
   },
@@ -42,6 +38,10 @@
   {
    "hash": "0xb950a7c18df781be3c2a70a7333e071c4e4a34b2b72f82b53f69a75a6c48b07f:0x3ae",
    "ts": 1798862433.4633865
+  },
+  {
+   "hash": "0xd61929e8f9afb06086a92d321e5b661f8c84c6e5c3455767a0a19595e6b9cf3d:0x13",
+   "ts": 1798866027.4749012
   }
  ],
  "volume_baseline": {
@@ -49,7 +49,7 @@
   "eth": 7050148362,
   "ts": 1798863733.3778865
  },
- "last_eth_block": 26762255,
+ "last_eth_block": 26762330,
  "risk_off_active": false,
  "seen": [
   {
@@ -2727,14 +2727,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 47042,
-  "eth": 1536.46,
-  "ton": 0.673166
+  "btc": 47010,
+  "eth": 1535.31,
+  "ton": 0.673923
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798865115
+ "last_check": 1798866014
 }
