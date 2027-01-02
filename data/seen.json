@@ -29,7 +29,7 @@
   "eth": 7652536575,
   "ts": 1798880423.9867792
  },
- "last_eth_block": 26763591,
+ "last_eth_block": 26763666,
  "risk_off_active": false,
  "seen": [
   {
@@ -776,6 +776,11 @@
    "hash": "7e21b36bc4dde4c77d1ad3051869b410f7831d2346edb4dcab325fb2cc55acf9",
    "article": "37eb22f5b60a91c6d3ebe645a184620e1108e31f2bb69c0c0a9e38a043579333",
    "ts": 1798881316.5491796
+  },
+  {
+   "hash": "458121981c778e78af495410144786808ffddcea0e2aedd1abbd05aa8cd9ac38",
+   "article": "a385f50e31df79bac77f6ec6b7317017d3316638d14e164146b48ede6c8b26e1",
+   "ts": 1798882219.4529746
   }
  ],
  "posted": [
@@ -2631,18 +2636,37 @@
    "score": 5,
    "breaking": true,
    "ts": 1798881317.7136633
+  },
+  {
+   "en": [],
+   "ru": [
+    "2027",
+    "важны",
+    "год",
+    "готов",
+    "кален",
+    "крипт",
+    "событ",
+    "чему"
+   ],
+   "nums": [],
+   "names": [],
+   "title": "Календарь важных событий для крипторынка на 2027 год. К чему готовиться",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798882219.805074
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 46971,
-  "eth": 1526.03,
-  "ton": 0.664279
+  "btc": 46981,
+  "eth": 1524.94,
+  "ton": 0.664049
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-02",
- "last_check": 1798881314
+ "last_check": 1798882213
 }
