@@ -2,9 +2,9 @@
  "bootstrapped": true,
  "pinned_ticker_message_id": 58,
  "price_alert_baseline": {
-  "btc": 46919,
-  "eth": 1525.49,
-  "ts": 1798873225.1220584
+  "btc": 46822,
+  "eth": 1523.4,
+  "ts": 1798875921.6524773
  },
  "whale_seen": [
   {
@@ -37,11 +37,11 @@
   }
  ],
  "volume_baseline": {
-  "btc": 21143245999,
-  "eth": 7474169079,
-  "ts": 1798871423.1849334
+  "btc": 21318657162,
+  "eth": 7524694840,
+  "ts": 1798875921.6571174
  },
- "last_eth_block": 26763071,
+ "last_eth_block": 26763145,
  "risk_off_active": false,
  "seen": [
   {
@@ -778,6 +778,11 @@
    "hash": "8da76cd06c7a559e283343a0eaf5ebe19da45dc2b69da8adb1e9bed346573248",
    "article": "ce2e0d07e6de80cdd02eb28c3c71e04a5e59b3266785f32706a0265b12be8512",
    "ts": 1798856117.6317503
+  },
+  {
+   "hash": "3968ab5046ffb644dd90bd1df687cfb38a24c52d2e4ab7c97a5e20d87189ec73",
+   "article": "5eb33ae029cdaf7f881b6401ce2fe6455c6f7c0931682e1e0cef25b63efce068",
+   "ts": 1798875917.4063754
   }
  ],
  "posted": [
@@ -2581,18 +2586,37 @@
    "score": 3,
    "breaking": false,
    "ts": 1798856118.7486033
+  },
+  {
+   "en": [],
+   "ru": [
+    "12",
+    "relay",
+    "атаке",
+    "млн",
+    "подве",
+    "прото"
+   ],
+   "nums": [],
+   "names": [
+    "relay"
+   ],
+   "title": "Протокол Relay подвергся атаке на $12 млн",
+   "score": 2,
+   "breaking": false,
+   "ts": 1798875918.5037603
   }
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 46951,
-  "eth": 1527.76,
-  "ton": 0.671013
+  "btc": 46822,
+  "eth": 1523.4,
+  "ton": 0.668551
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-02",
- "last_check": 1798875017
+ "last_check": 1798875914
 }
