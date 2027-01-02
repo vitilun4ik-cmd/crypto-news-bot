@@ -45,11 +45,11 @@
   }
  ],
  "volume_baseline": {
-  "btc": 19905668667,
-  "eth": 7007095598,
-  "ts": 1798859728.0905418
+  "btc": 19348471014,
+  "eth": 7050148362,
+  "ts": 1798863733.3778865
  },
- "last_eth_block": 26762034,
+ "last_eth_block": 26762143,
  "risk_off_active": false,
  "seen": [
   {
@@ -2727,14 +2727,14 @@
  ],
  "last_evening_date": "2027-01-01",
  "milestone_last": {
-  "btc": 47254,
-  "eth": 1543.06,
-  "ton": 0.672679
+  "btc": 47125,
+  "eth": 1538.01,
+  "ton": 0.670758
  },
  "milestone_alerted": {
   "eth:1600": 1798798662.3465796
  },
  "last_weekly_week": "2026-W53",
  "last_morning_date": "2027-01-01",
- "last_check": 1798862417
+ "last_check": 1798863339
 }
